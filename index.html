@@ -74,7 +74,6 @@
       padding: 0 20px;
     }
 
-    /* Top Nav */
     header {
       position: sticky;
       top: 0;
@@ -146,7 +145,6 @@
       justify-content: center;
     }
 
-    /* Hero */
     .hero {
       padding: 52px 0 32px;
       text-align: center;
@@ -186,7 +184,6 @@
       margin: 0 auto 28px;
     }
 
-    /* Search Bar */
     .search-wrapper {
       position: relative;
       max-width: 560px;
@@ -262,7 +259,6 @@
       border-color: var(--border-hover);
     }
 
-    /* Device Detection Banner */
     #detectBanner {
       display: none;
       max-width: 560px;
@@ -278,7 +274,6 @@
       gap: 10px;
     }
 
-    /* Brand Filter Pills */
     .filter-section {
       padding: 12px 0 24px;
       border-bottom: 1px solid var(--border);
@@ -325,7 +320,6 @@
       opacity: 0.7;
     }
 
-    /* Results Meta */
     .results-meta {
       display: flex;
       align-items: center;
@@ -335,7 +329,6 @@
       color: var(--text-muted);
     }
 
-    /* Brand Groups */
     .brand-group {
       margin-bottom: 38px;
     }
@@ -438,7 +431,6 @@
       flex-shrink: 0;
     }
 
-    /* Empty State */
     .empty-state {
       display: none;
       text-align: center;
@@ -459,7 +451,6 @@
       margin-bottom: 16px;
     }
 
-    /* Toast */
     #toast {
       position: fixed;
       bottom: 24px;
@@ -483,7 +474,6 @@
       transform: translateY(0);
     }
 
-    /* Footer */
     footer {
       border-top: 1px solid var(--border);
       padding: 28px 0;
@@ -997,19 +987,15 @@
     }
 
     function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({
-        "&": "&",
-        "<": "<",
-        ">": ">",
-        '"': """,
-        "'": "'"
-      }[m]));
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
     }
 
     function highlightText(text, query) {
       const safe = escapeHtml(text);
       if (!query) return safe;
-      const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const escapedQuery = escapeHtml(query).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const regex = new RegExp(`(${escapedQuery})`, "gi");
       return safe.replace(regex, "<mark>$1</mark>");
     }
@@ -1125,7 +1111,6 @@
       toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
     }
 
-    // Search Events
     const searchInput = document.getElementById("searchInput");
     const clearBtn = document.getElementById("clearSearchBtn");
     const slashKbd = document.getElementById("slashKbd");
@@ -1155,7 +1140,6 @@
       }
     });
 
-    // Theme Toggle
     const themeToggle = document.getElementById("themeToggle");
     const sunIcon = document.getElementById("sunIcon");
     const moonIcon = document.getElementById("moonIcon");
@@ -1171,7 +1155,6 @@
       updateThemeIcons();
     });
 
-    // Browser Device Detection
     document.getElementById("detectBtn").addEventListener("click", () => {
       const ua = navigator.userAgent;
       const banner = document.getElementById("detectBanner");
@@ -1216,7 +1199,6 @@
       }
     });
 
-    // Init
     updateThemeIcons();
     renderFilters();
     renderDevices();
